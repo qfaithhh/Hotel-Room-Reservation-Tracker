@@ -1,3 +1,4 @@
+
 package hotelroomreservationtracker;
 
 public class RoomManager {
@@ -29,6 +30,7 @@ public class RoomManager {
             result += "Room Number: " + rooms[i].getRoomNumber() + "\n";
             result += "Guest Name: " + rooms[i].getGuestName() + "\n";
             result += "Status: " + rooms[i].getStatus() + "\n";
+
             result += "--------------------\n";
         }
 
@@ -108,23 +110,20 @@ public class RoomManager {
     public int getRoomCount() {
         return roomCount;
     }
-    
-        // Count the available rooms
-public int getAvailableRoomCount() {
+    // Count available rooms
+    public int getAvailableRoomCount() {
 
-    int count = 0;
+    int availableCount = 0;
 
     for (int i = 0; i < roomCount; i++) {
 
         if (rooms[i].getStatus().equals("Available")) {
-            count++;
+            availableCount++;
         }
-    
     }
-    return count;
 
+    return availableCount;
 }
-
     public Room getRoomAt(int index) {
 
         if (index >= 0 && index < roomCount) {
@@ -133,4 +132,52 @@ public int getAvailableRoomCount() {
 
         return null;
     }
+    
+    // Bubble Sort: ascending order.
+    public void bubbleSortRooms() {
+
+    for (int i = 0; i < roomCount - 1; i++) {
+
+        for (int j = 0; j < roomCount - i - 1; j++) {
+
+            if (rooms[j].getRoomNumber() > rooms[j + 1].getRoomNumber()) {
+
+                Room temp = rooms[j];
+                rooms[j] = rooms[j + 1];
+                rooms[j + 1] = temp;
+            }
+        }
+    }
 }
+            // Deletes available room 
+           public boolean deleteRoom(int roomNumber) {
+           
+        for (int i = 0; i < roomCount; i++) {
+
+            if (rooms[i].getRoomNumber() == roomNumber) {
+
+                // Prevent deleting an occupied room.
+                if (rooms[i].getStatus().equals("Occupied")) {
+                    return false;
+                }
+
+                // Move remaining rooms one position to the left.
+                for (int j = i; j < roomCount - 1; j++) {
+                    rooms[j] = rooms[j + 1];
+                }
+
+                // Clear the last position and update the count.
+                rooms[roomCount - 1] = null;
+                roomCount--;
+            
+                return true;
+            }
+        }
+
+    
+
+        return false;
+    
+    }
+}
+
